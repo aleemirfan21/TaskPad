@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TaskPad - a student productivity dashboard with task planning, deadlines and analytics.">
+  <title>TaskPad - Student Productivity Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">TaskPad</a>
+    <nav aria-label="Main">
+      <a href="index.html" class="active" aria-current="page">Tasks</a>
+      <a href="about.html">About &amp; Help</a>
+      <button id="themeBtn" type="button" class="ghost">Dark mode</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">STUDENT PRODUCTIVITY</p><h1>Your week, in focus.</h1><p>Plan coursework, track deadlines and see your progress.</p></div>
+      <div class="today-chip" id="todayLabel"></div>
+    </section>
+
+    <section class="stats-grid" aria-label="Productivity dashboard">
+      <article class="stat-card"><span>Total tasks</span><strong id="totalStat">0</strong><small>Across all categories</small></article>
+      <article class="stat-card"><span>Completed</span><strong id="completedStat">0</strong><small id="completionRate">0% completion</small></article>
+      <article class="stat-card"><span>Due soon</span><strong id="upcomingStat">0</strong><small>Next 7 days</small></article>
+      <article class="stat-card"><span>Schedule clashes</span><strong id="scheduleConflictStat">0</strong><small>Overlapping study sessions</small></article><article class="stat-card"><span>Overdue</span><strong id="overdueStat">0</strong><small>Active past-due tasks</small></article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="card"><div class="section-heading"><div><p class="eyebrow">NEXT UP</p><h2>Upcoming deadlines</h2></div></div><ul id="upcomingList" class="compact-list"></ul><p id="upcomingEmpty" class="muted" hidden>No upcoming deadlines in the next 7 days.</p></article>
+      <article class="card"><div class="section-heading"><div><p class="eyebrow">THIS WEEK</p><h2>Weekly study agenda</h2></div></div><div id="weeklyPlanner" class="week-grid"></div></article>
+    </section>
+
+    <section class="dashboard-grid analytics-grid">
+      <article class="card"><p class="eyebrow">PRODUCTIVITY</p><h2>Weekly analytics</h2><div class="analytics-summary"><strong id="weeklyDoneStat">0</strong><span>tasks completed this week</span></div><p class="muted">Completion rate is calculated from all tasks currently saved in this browser.</p></article>
+      <article class="card"><p class="eyebrow">ORGANIZATION</p><h2>Tasks by category</h2><div id="categoryAnalytics" class="category-bars"></div></article>
+    </section>
+
+    <section class="card progress-card" aria-label="Progress">
+      <div class="progress-text">
+        <span id="counter">0 of 0 tasks done</span>
+        <span id="percent">0%</span>
+      </div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barWrap">
+        <div id="barFill"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="formTitle">Add a task</h2>
+      <div class="form-row">
+        <input type="text" id="taskInput" placeholder="What needs to be done?" maxlength="100" aria-label="Task name">
+        <select id="priorityInput" aria-label="Priority">
+          <option value="High">High</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <input type="date" id="dueInput" aria-label="Deadline date">
+        <select id="categoryInput" aria-label="Category"><option>Study</option><option>Assignment</option><option>Exam</option><option>Personal</option><option>Other</option></select>
+        <label class="schedule-fields"><span>Plan session</span><input type="date" id="plannedDateInput" aria-label="Planned study date"></label>
+        <label class="schedule-fields"><span>Start time</span><input type="time" id="plannedTimeInput" aria-label="Planned study start time"></label>
+        <label class="schedule-fields duration-field"><span>Minutes</span><input type="number" id="durationInput" aria-label="Planned session length in minutes" min="15" max="360" step="15" value="60"></label>
+        <button id="saveBtn" type="button">Add task</button>
+        <button id="cancelBtn" type="button" class="ghost" hidden>Cancel</button>
+      </div>
+      <p class="form-hint">To schedule a study session, choose both a study date and start time. The deadline date remains separate.</p>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Search tasks" aria-label="Search tasks">
+        <select id="sortInput" aria-label="Sort tasks">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="priority">Priority</option>
+          <option value="due">Due date</option>
+        </select>
+      </div>
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <label class="category-filter-label" for="categoryFilter">Category</label><select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option>Study</option><option>Assignment</option><option>Exam</option><option>Personal</option><option>Other</option></select>
+        <button type="button" class="filter active" data-filter="all">All</button>
+        <button type="button" class="filter" data-filter="active">Active</button>
+        <button type="button" class="filter" data-filter="completed">Completed</button>
+      </div>
+
+      <ul id="taskList"></ul>
+      <p id="empty" class="empty" hidden></p>
+
+      <div class="actions">
+        <button id="clearBtn" type="button" class="ghost">Clear completed</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">TaskPad &middot; Web Development Mini-Project</footer>
+  <script src="js/script.js"></script>
+  <script src="js/theme.js" defer></script>
+</body>
+</html>

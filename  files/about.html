@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About and help page for TaskPad, a student web development mini-project.">
+  <title>About &amp; Help - TaskPad</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">TaskPad</a>
+    <nav aria-label="Main">
+      <a href="index.html">Tasks</a>
+      <a href="about.html" class="active" aria-current="page">About &amp; Help</a>
+      <button id="themeBtn" type="button" class="ghost" aria-pressed="false">Dark mode</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>About this project</h1>
+      <p>TaskPad is a student productivity planner built with HTML, CSS and JavaScript for our Web Development mini-project. It combines task management with categories, upcoming deadlines, a weekly study agenda and productivity summaries. Tasks are stored in the browser with localStorage, so they remain available after a page refresh.</p>
+    </section>
+
+    <section class="card">
+      <h2>Our team</h2>
+      <div class="table-wrap">
+        <table class="team">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Roll no.</th>
+              <th scope="col">Contribution</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Aleem Irfan</td>
+              <td>S26CSEU0513</td>
+              <td>HTML structure, CSS styling, responsive design and About page</td>
+            </tr>
+            <tr>
+              <td>Bhat Naveed</td>
+              <td>S26CSEU0505</td>
+              <td>Add, edit, delete and complete functionality; form validation</td>
+            </tr>
+            <tr>
+              <td>Suwaid Shah</td>
+              <td>S26CSEU0509</td>
+              <td>Search, filters, sorting, localStorage and report preparation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>How to use</h2>
+      <ul class="help">
+        <li>Type a task, choose a category and priority, set an optional deadline date, then select <strong>Add task</strong>.</li>
+        <li>Tick the checkbox to mark a task complete. The progress bar updates.</li>
+        <li>Select <strong>Edit</strong> to change a task, then choose <strong>Save changes</strong>.</li>
+        <li>Use search, status and category filters, and the sort menu to find tasks.</li>
+        <li>Review the dashboard for upcoming deadlines, a Monday-to-Sunday study agenda with session times, duration and overlap warnings, along with completion and category summaries.</li>
+        <li>Overdue tasks show their due date in red.</li>
+        <li><strong>Clear completed</strong> removes all finished tasks.</li>
+      <li>Schedule a study date, start time and session length; overlapping sessions are highlighted so you can adjust the plan.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Technologies</h2>
+      <p>HTML5 is used for structure, CSS3 (including variables, flexbox and media queries) for styling, and JavaScript (DOM manipulation, events, localStorage and array methods) for task management, dashboard summaries and weekly planning.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">TaskPad &middot; Web Development Mini-Project</div>
+  </footer>
+
+  <script src="js/theme.js" defer></script>
+</body>
+</html>
